@@ -261,3 +261,30 @@ gh repo create tomato-live --public --source=. --remote=origin --push
 | scripts/simulate.py | Real HTTP simulator |
 
 The final local run completed 300 orders with 100 riders in 56.512 seconds, median ready-to-accept 2.977 seconds, p95 6.411 seconds, 972 location pings, max rider load 2, zero double assignments and zero capacity violations. The post-run database integrity and assignment audit is in `reports/database-verification.json`. An earlier load run completed before the bonus additions; an intermediate final run hit a transient HTTP disconnect, so the simulator now retries safe requests, and the final result is from the successful rerun. These are local benchmark results, not hosted results.
+
+## Submission checklist and feature status
+
+The separate [ARCHITECTURE.md](ARCHITECTURE.md) contains architecture and sequence diagrams, the data model, concurrency invariants, and trade-offs.
+
+| Feature | Status |
+|---|---|
+| JWT authorization, input validation, consistent errors | Implemented and tested locally |
+| Order transitions and idempotency | Implemented and tested locally |
+| Location index and offline detection | Implemented and tested locally |
+| Asynchronous dispatch, expiration and capacity constraints | Implemented and stress-tested locally |
+| SSE tracking, ETA and cursor replay | Implemented and tested over real local HTTP |
+| Signed payment webhook and event deduplication | Implemented and tested locally |
+| Grounded support and delay classification | Implemented and tested locally; optional external model not verified |
+| Simulator, integration tests, batch route planning and rate limits | Implemented and tested locally |
+| Cloud deployment | Health, Swagger and evaluator actor creation verified on Render; full hosted benchmark pending |
+
+### Evaluator test access
+
+Enable `ENABLE_EVAL_ACTORS=true` and use the documented `POST /api/eval/actors` hook to generate fresh customer, restaurant and rider IDs and signed JWT test tokens. No preconfigured password or private credentials are required. The mock payment provider uses the challenge's prescribed test webhook secret. Do not commit production credentials or real tokens.
+
+### Development assistance log
+
+- ChatGPT was used to generate the backend implementation, architecture, integration tests, simulator, deployment configuration and documentation based on the supplied challenge brief.
+- The local tests and HTTP simulator were executed during development; results are recorded in `reports/`. A transient simulator disconnect was addressed with retries of safe requests and the complete load run was repeated successfully.
+- The candidate configured and deployed the GitHub repository to Render. The live service health, API documentation and evaluator actor creation were verified.
+- The hosted load benchmark and optional external LLM integration remain unverified. The candidate should review the implementation and independently verify the behavior before making the submission attestation.
