@@ -1,0 +1,14 @@
+{
+  "orders": 300,
+  "riders": 100,
+  "ready": 300,
+  "assigned": 300,
+  "delivered": 300,
+  "double_assignments": 0,
+  "capacity_violations": 0,
+  "max_rider_load": 2,
+  "location_pings": 972,
+  "elapsed_seconds": 56.512,
+  "median_ready_to_accept_seconds": 2.977,
+  "p95_ready_to_accept_seconds": 6.411
+}

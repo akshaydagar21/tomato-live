@@ -1,0 +1,14 @@
+{
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "orders": 300,
+  "delivered_orders": 300,
+  "orders_with_rider": 300,
+  "accepted_offers": 300,
+  "orders_with_multiple_accepted_offers": 0,
+  "assignment_offer_mismatches": 0,
+  "paid_orders": 300,
+  "processed_payment_events": 300,
+  "remaining_dispatch_jobs": 0,
+  "tracking_events": 2579
+}

@@ -1,0 +1,16 @@
+services:
+  tomato:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: /data/tomato.sqlite
+      ENABLE_EVAL_ACTORS: "true"
+      PAYMENT_WEBHOOK_SECRET: whsec_aiopen_r2_test
+      JWT_SECRET: ${JWT_SECRET:-local-dev-only-replace-with-random-secret}
+      ADMIN_BOOTSTRAP_KEY: ${ADMIN_BOOTSTRAP_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - tomato-data:/data
+volumes:
+  tomato-data:

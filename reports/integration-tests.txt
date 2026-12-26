@@ -1,0 +1,20 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_auth_validation_and_docs (test_backend.BackendTests.test_auth_validation_and_docs) ... ok
+test_concurrent_idempotency (test_backend.BackendTests.test_concurrent_idempotency) ... ok
+test_eval_hook_disabled (test_backend.BackendTests.test_eval_hook_disabled) ... ok
+test_nearest_timeout_and_late_accept (test_backend.BackendTests.test_nearest_timeout_and_late_accept) ... ok
+test_offline_exclusion (test_backend.BackendTests.test_offline_exclusion) ... ok
+test_parallel_dispatch_and_accepts_capacity (test_backend.BackendTests.test_parallel_dispatch_and_accepts_capacity) ... ok
+test_payment_signature_and_replay (test_backend.BackendTests.test_payment_signature_and_replay) ... ok
+test_pickup_delivery_capacity_release_and_eta (test_backend.BackendTests.test_pickup_delivery_capacity_release_and_eta) ... ok
+test_state_machine_payment_and_cancellation (test_backend.BackendTests.test_state_machine_payment_and_cancellation) ... ok
+test_support_grounded_access (test_backend.BackendTests.test_support_grounded_access) ... ok
+test_rate_limit_blocks_burst (test_bonus.BonusTests.test_rate_limit_blocks_burst) ... ok
+test_two_orders_one_optimized_route (test_bonus.BonusTests.test_two_orders_one_optimized_route) ... ok
+test_sse_snapshot_location_eta_and_resume (test_sse.LiveTrackingTest.test_sse_snapshot_location_eta_and_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.859s
+
+OK
